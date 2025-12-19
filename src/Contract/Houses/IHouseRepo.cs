@@ -1,6 +1,7 @@
 ﻿
 using Contract.Dtos.HousDtos.ReadDtos;
 using Contract.Dtos.HousDtos.WriteDtos;
+using Contract.Dtos.ShareDtos.ReadDtos;
 
 namespace Contract.Hauses
 {
@@ -11,5 +12,6 @@ namespace Contract.Hauses
         Task UpdatePrice(UpdatePriceWriteDto UpdatePriceWrite);
         Task ReduceAvailableShare(ReduceAvailableShareWriteDto ReduceShareWrite);
         Task<HousReadDto> UpdateStatus(HousStatusWriteDto HousStatusWrite);
+        Task<AvailableShareReadDto> GetHousAvailableShare(Guid HousId);
     }
 }

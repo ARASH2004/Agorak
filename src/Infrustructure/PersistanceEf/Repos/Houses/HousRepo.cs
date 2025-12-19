@@ -1,6 +1,7 @@
 ﻿
 using Contract.Dtos.HousDtos.ReadDtos;
 using Contract.Dtos.HousDtos.WriteDtos;
+using Contract.Dtos.ShareDtos.ReadDtos;
 using Contract.Hauses;
 using Domain.Houses;
 using Microsoft.EntityFrameworkCore;
@@ -21,6 +22,17 @@ public class HousRepo : IHouseRepo
             HousWrite.City, HousWrite.Region);
        _Db.Houses.Add(Hous);
        await _Db.SaveChangesAsync();
+    }
+
+    public async Task<AvailableShareReadDto> GetHousAvailableShare(Guid HousId)
+    {
+        var availableShare = await _Db.Houses.Where(h => h.Id == HousId && h.IsDeleted == false)
+            .Select(h=>new AvailableShareReadDto(h.AvailableShares,h.Prices.Last())).FirstOrDefaultAsync();
+        if (availableShare.AvailableCount > 0 ) 
+        {
+            throw new ArgumentNullException(nameof(HousId), "House doesn't exist Or It Doesnt Have Enugh Available Share");
+        }
+        return availableShare;
     }
 
     public async Task ReduceAvailableShare(ReduceAvailableShareWriteDto ReduceShareWrite)

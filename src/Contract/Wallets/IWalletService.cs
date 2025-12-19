@@ -7,7 +7,7 @@ namespace Contract.Wallets;
 
 public interface IWalletService
 {
-    Task<long> CreatePayment(Payment payment);
+    Task CreatePayment(PaymentWriteDto PaymentWrite);
      Task CompletePayment(TransactionWriteDto TransactionWrite); 
     Task CompleteTransaction(long trackingNumber); 
      Task AddWallet(WalletWriteDto walletWrite); 

@@ -31,7 +31,15 @@ public class WalletRepo : IWalletRepo
         _Db.wallets.Add(Wallet);
         await _Db.SaveChangesAsync();
     }
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              
+
+    public async Task ChargeWallet(ChargeWalletWriteDto ChargeWalletWrite)
+    {
+        var Wallet = await _Db.wallets.FirstOrDefaultAsync(w=>w.Id == ChargeWalletWrite.WalletId && w.IsDeleted == false);
+        Wallet.Deposit(ChargeWalletWrite.Amount);
+        _Db.wallets.Update(Wallet);
+        await _Db.SaveChangesAsync();
+    }
+
     public async Task CompletePayment(long TrackingNumber)
     {
      var Payment= await _Db.Payments.Where(p=>p.TrackingNumber == TrackingNumber).FirstOrDefaultAsync();
@@ -43,7 +51,7 @@ public class WalletRepo : IWalletRepo
         _Db.Payments.Update(Payment);
         await _Db.SaveChangesAsync();
     }
-
+   
     public async Task<PaymentReadDto> CreatePayment(PaymentWriteDto PaymentWrite)
     {
         var Payment = new Payment(PaymentWrite.walletId,
@@ -60,6 +68,38 @@ public class WalletRepo : IWalletRepo
             PaymentWrite.amount, 
             PaymentWrite.description);
 
+    }
+
+    public async Task FailTransaction(long TrackingNumber)
+    {
+        var Transaction = await _Db.walletTransactions.Where(t => t.TrackingNumber == TrackingNumber && t.IsDeleted == false)
+           .FirstOrDefaultAsync();
+        if (Transaction == null)
+        {
+            throw new ArgumentNullException("Transaction Doesnt Exist");
+        }
+        Transaction.MarkFailed();
+        _Db.walletTransactions.Update(Transaction);
+        await _Db.SaveChangesAsync();
+    }
+
+    public async Task<TransactionReadDto> GetTransaction(long TrackingNumber)
+    {
+        var Transaction = await _Db.walletTransactions.Where(t => t.TrackingNumber == TrackingNumber && t.IsDeleted == false)
+            .Select(t=>new TransactionReadDto(
+                t.Id,
+                t.WalletId,
+                t.TrackingNumber,
+                t.Amount,
+                t.Type,
+                t.IsSucceed,
+                t.PaymentId))
+            .FirstOrDefaultAsync();
+        if (Transaction == null)
+        {
+            throw new ArgumentNullException("Transaction Doesnt Exist");
+        }
+        return Transaction;
     }
 
     public async Task<WalletReadDto> GetUserWallet(Guid UserId)
@@ -82,20 +122,46 @@ public class WalletRepo : IWalletRepo
                 )).FirstOrDefaultAsync();
         if (Wallet == null)
         {
-            throw new ArgumentNullException("Payment Doesnt Exist");
+            throw new ArgumentNullException("Wallet Doesnt Exist");
         }
         return Wallet;
     }
 
+    public async Task<WalletReadDto> GetWalletById(Guid WalletId)
+    {
+        return await _Db.wallets.Where(w=>w.IsDeleted == false && w.Id == WalletId)
+            .Select(w=> new WalletReadDto(
+            w.Id,
+            w.UserId,
+            w.Balance,
+            w.Transactions.Select(t=>new TransactionReadDto( 
+                t.Id,
+                t.WalletId,
+                t.TrackingNumber,
+                t.Amount,
+                t.Type,
+                t.IsSucceed,
+                t.PaymentId)).ToList())).FirstOrDefaultAsync();
+    }
+
     public async Task SuccedTransaction(long TrackingNumber)
     {
-        var Transaction = await _Db.walletTransactions.Where(t=>t.TrackingNumber == TrackingNumber && t.IsDeleted == false).FirstOrDefaultAsync();
+        var Transaction = await _Db.walletTransactions.Where(t=>t.TrackingNumber == TrackingNumber && t.IsDeleted == false)
+            .FirstOrDefaultAsync();
         if (Transaction == null)
         {
             throw new ArgumentNullException("Transaction Doesnt Exist");
         }
         Transaction.MarkSucceeded();
         _Db.walletTransactions.Update(Transaction);
+        await _Db.SaveChangesAsync();
+    }
+
+    public async Task WithdrowWallet(WithdrowWalletWriteDto WithdrowWalletWrite)
+    {
+        var Wallet = await _Db.wallets.FirstOrDefaultAsync(w=>w.Id == WithdrowWalletWrite.walletId && w.IsDeleted ==false);
+        Wallet.Withdraw(WithdrowWalletWrite.Amount);
+        _Db.wallets.Update(Wallet);
         await _Db.SaveChangesAsync();
     }
 }
