@@ -1,6 +1,5 @@
-﻿
-using Domain.Users.Enum;
+﻿using Domain.Users.Enum;
 
-namespace Contract.Dtos.UsersDtos.ReadDtos;
+namespace UserPresentation.API.Dtos.UsersDtos.ResponseDtos;
 
 public record LoginResponseDto(string Token);

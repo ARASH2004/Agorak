@@ -2,7 +2,7 @@
 using Contract.Dtos.HousDtos.ReadDtos;
 using Contract.Dtos.HousDtos.WriteDtos;
 using Contract.Dtos.ShareDtos.ReadDtos;
-using Contract.Hauses;
+using Contract.Houses;
 using Domain.Houses;
 using Microsoft.EntityFrameworkCore;
 

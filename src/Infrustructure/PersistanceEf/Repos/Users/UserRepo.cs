@@ -35,15 +35,17 @@ public class UserRepo : IUserRepo
         return users;
     }
 
-    public async Task Login(UserLoginWriteDto LoginWriteDto)
+    public async Task<UserReadDto> Login(UserLoginWriteDto LoginWriteDto)
     {
         var UserLogin = await _Db.users.
             Where(u=>u.UserName == LoginWriteDto.UserName && u.Password == LoginWriteDto.Password && u.IsDeleted == false)
+           .Select(u=>new UserReadDto(u.Id,u.WalletId,u.UserName,u.Password,u.FullName,u.Age,u.Role))
            .FirstOrDefaultAsync();
         if (UserLogin == null)
         {
             throw new ArgumentNullException("User Doesnt Exist");
         }
+        return UserLogin;
     }
 
     public async Task Remove(Guid UserId)

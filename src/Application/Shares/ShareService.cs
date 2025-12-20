@@ -1,6 +1,6 @@
 ﻿
 using Contract.Dtos.ShareDtos.WriteDtos;
-using Contract.Hauses;
+using Contract.Houses;
 using Contract.Shares;
 
 namespace Application.Shares;

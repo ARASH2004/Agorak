@@ -1,7 +1,6 @@
-﻿
-using Domain.Houses.Enums;
+﻿using Domain.Houses.Enums;
 
-namespace Contract.Dtos.HousDtos.WriteDtos;
+namespace UserPresentation.API.Dtos.HousDtos.RequestDtos;
 
 public record HousAddRequestDto(string Name, decimal Price, string Location, int AvailableShares, HousStatus Status, string City, string Region);
 

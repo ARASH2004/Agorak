@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Contract.Dtos.ShareDtos.WriteDtos
+namespace UserPresentation.API.Dtos.ShareDtos.RequestDtos
 {
     public record SetForSellRequestDto(Guid ShareId, decimal SellPrice);
    

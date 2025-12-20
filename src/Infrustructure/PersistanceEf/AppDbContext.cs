@@ -1,6 +1,5 @@
 ﻿
 using Domain.Houses;
-using Domain.Shared;
 using Domain.Shares;
 using Domain.Users;
 using Domain.Wallets;

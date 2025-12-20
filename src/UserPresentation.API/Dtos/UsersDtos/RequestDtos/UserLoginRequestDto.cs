@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Contract.Dtos.UsersDtos.WriteDtos
+namespace UserPresentation.API.Dtos.UsersDtos.RequestDtos
 {
     public record UserLoginRequestDto(string UserName, string Password);
   

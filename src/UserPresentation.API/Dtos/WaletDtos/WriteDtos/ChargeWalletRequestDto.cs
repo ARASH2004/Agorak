@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Contract.Dtos.WaletDtos.WriteDtos;
+namespace UserPresentation.API.Dtos.WaletDtos.WriteDtos;
 
 public record ChargeWalletRequestDto(Guid WalletId ,decimal Amount);
 

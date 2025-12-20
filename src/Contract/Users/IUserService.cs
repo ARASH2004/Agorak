@@ -8,7 +8,7 @@ public interface IUserService
 {
     Task RegisterUser(UserWriteDto UserWrite);
     Task SingOut(Guid UserId);
-    Task Login(UserLoginWriteDto LoginWriteDto);
+    Task<UserReadDto> Login(UserLoginWriteDto LoginWriteDto);
 
 }
 

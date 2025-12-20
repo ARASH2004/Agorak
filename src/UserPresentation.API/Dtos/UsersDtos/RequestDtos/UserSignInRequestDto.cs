@@ -1,7 +1,5 @@
-﻿
+﻿using Domain.Users.Enum;
 
-using Domain.Users.Enum;
-
-namespace Contract.Dtos.UsersDtos.WriteDtos;
+namespace UserPresentation.API.Dtos.UsersDtos.RequestDtos;
 
 public record UserSignInRequestDto(Guid WalletId, string UserName, string Password, string FullName, int Age, Role Role);

@@ -1,8 +1,8 @@
-﻿using Domain.Wallets;
+﻿using Domain.Shared;
 using Domain.Wallets.Enum;
 using static System.Net.Mime.MediaTypeNames;
 
-namespace Domain.Shared;
+namespace Domain.Wallets;
 
 
 public class Payment : BaseEntity
@@ -26,13 +26,13 @@ public class Payment : BaseEntity
 
     public Payment(Guid walletId, string GatewayAuthority, long TrackingNumber ,decimal amount, string description = null)
     {
-        this.WalletId = walletId;
+        WalletId = walletId;
         this.GatewayAuthority= GatewayAuthority;
-        this.Amount = amount;
+        Amount = amount;
         this.TrackingNumber = TrackingNumber;
-        this.Description = description;
-        this.Status = PaymentStatus.Pending;
-        this.CreatedAt = DateTime.UtcNow;
+        Description = description;
+        Status = PaymentStatus.Pending;
+        CreatedAt = DateTime.UtcNow;
     }
 
   
@@ -42,9 +42,9 @@ public class Payment : BaseEntity
         if (Status == PaymentStatus.Succeeded)
             return;
 
-        this.Status = PaymentStatus.Succeeded;
-        this.TrackingNumber = trackingNumber;
-        this.SucceededAt = DateTime.UtcNow;
+        Status = PaymentStatus.Succeeded;
+        TrackingNumber = trackingNumber;
+        SucceededAt = DateTime.UtcNow;
     }
 
     public void MarkAsFailed()
@@ -52,8 +52,8 @@ public class Payment : BaseEntity
         if (Status == PaymentStatus.Succeeded)
             throw new InvalidOperationException("Cannot fail a succeeded payment");
 
-        this.Status = PaymentStatus.Failed;
-        this.FailedAt = DateTime.UtcNow;
+        Status = PaymentStatus.Failed;
+        FailedAt = DateTime.UtcNow;
     }
 }
 

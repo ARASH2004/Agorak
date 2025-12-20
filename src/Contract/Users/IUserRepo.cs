@@ -8,6 +8,6 @@ public interface IUserRepo
 {      
     Task Add(UserWriteDto UserWrite);
     Task Remove(Guid UserId);
-    Task Login(UserLoginWriteDto LoginWriteDto);
+    Task<UserReadDto> Login(UserLoginWriteDto LoginWriteDto);
     Task<IReadOnlyList<UserReadDto>> GetUsersOfHous(Guid HousId,int PageSize,int Page);    
 }

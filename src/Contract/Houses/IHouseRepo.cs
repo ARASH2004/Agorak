@@ -1,9 +1,8 @@
-﻿
-using Contract.Dtos.HousDtos.ReadDtos;
+﻿using Contract.Dtos.HousDtos.ReadDtos;
 using Contract.Dtos.HousDtos.WriteDtos;
 using Contract.Dtos.ShareDtos.ReadDtos;
 
-namespace Contract.Hauses
+namespace Contract.Houses
 {
     public interface IHouseRepo
     {

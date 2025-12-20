@@ -14,11 +14,11 @@ public class UserService : IUserService
         _UserRepo = UserRepo;
     }
 
-    public async Task Login(UserLoginWriteDto LoginWriteDto)
+    public async Task<UserReadDto> Login(UserLoginWriteDto LoginWriteDto)
     {
         try
         {
-            await _UserRepo.Login(LoginWriteDto);
+           return await _UserRepo.Login(LoginWriteDto);
         }
         catch (Exception ex)
         {
