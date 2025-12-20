@@ -4,7 +4,7 @@ using Domain.Houses;
 
 namespace Contract.Houses;
 
-public interface IHousServices
+public interface IHousService
 {
     Task<Hous> Add(HousWriteDto HousWrite);
     Task ChangeHousStatus(HousStatusWriteDto HousStatusWrite);

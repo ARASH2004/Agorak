@@ -5,19 +5,20 @@ using Contract.Users;
 
 namespace Application.Users;
 
-public class UserServices : IUserService
+public class UserService : IUserService
 {
     private readonly IUserRepo _UserRepo;
 
-    public UserServices(IUserRepo UserRepo)
+    public UserService(IUserRepo UserRepo)
     {
         _UserRepo = UserRepo;
     }
-    public async Task<LoginReadDto> Login(UserLoginWriteDto LoginWriteDto)
+
+    public async Task Login(UserLoginWriteDto LoginWriteDto)
     {
         try
         {
-            return await _UserRepo.Login(LoginWriteDto);
+            await _UserRepo.Login(LoginWriteDto);
         }
         catch (Exception ex)
         {

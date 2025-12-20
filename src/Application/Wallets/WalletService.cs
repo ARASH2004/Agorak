@@ -43,10 +43,6 @@ public class WalletService : IWalletService
                     var Charge = new ChargeWalletWriteDto(Transaction.walletId, Transaction.amount);
                     _WalletRepo.ChargeWallet(Charge);
                     break;
-                case TransactionType.Withdraw:
-                    var Withdrow = new WithdrowWalletWriteDto(Transaction.walletId, Transaction.amount);
-                    _WalletRepo.WithdrowWallet(Withdrow);
-                    break;
             }
             await _WalletRepo.SuccedTransaction(trackingNumber);
         }

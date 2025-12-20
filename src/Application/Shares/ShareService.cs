@@ -5,12 +5,12 @@ using Contract.Shares;
 
 namespace Application.Shares;
 
-public class ShareServices : IShareService
+public class ShareService : IShareService
 {
     private readonly IshareRepo _ShareRepo;
     private readonly IHouseRepo _HouseRepo;
 
-    public ShareServices(IshareRepo ShareRepo,IHouseRepo HouseRepo)
+    public ShareService(IshareRepo ShareRepo,IHouseRepo HouseRepo)
     {
         _ShareRepo = ShareRepo;
         _HouseRepo = HouseRepo;
