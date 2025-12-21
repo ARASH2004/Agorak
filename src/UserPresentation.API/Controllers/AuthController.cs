@@ -19,16 +19,16 @@ namespace UserPresentation.API.Controllers
 
         public AuthController(IUserService UserService,JWTService JWTService)
         {
-            this._UserService = _UserService;
+            _UserService = UserService;
             _JWTService = JWTService;
         }
 
         [HttpGet]
-        public async Task<ActionResult<LoginResponseDto>> Login([FromBody] UserLoginRequestDto Dto)
+        public async Task<ActionResult<LoginResponseDto>> Login([FromBody] UserLoginRequestDto request)
         {
             try
             {
-                var LoginWrite = new UserLoginWriteDto(Dto.UserName, ComputeSha256(Dto.Password));
+                var LoginWrite = new UserLoginWriteDto(request.UserName, ComputeSha256(request.Password));
                 var User =await _UserService.Login(LoginWrite);
                 var Token = _JWTService.GenerateToken(User);
                 return Ok(new LoginResponseDto(Token));
@@ -40,11 +40,20 @@ namespace UserPresentation.API.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<UserSignInResponseDto>> SignIn([FromBody] UserSignInRequestDto Dto)
+        public async Task<ActionResult<UserSignInResponseDto>> SignIn([FromBody] UserSignInRequestDto request)
         {
-            var UserWrite = new UserWriteDto(Dto.WalletId, Dto.UserName, ComputeSha256(Dto.Password), Dto.FullName, Dto.Age, Dto.Role);
-            await _UserService.RegisterUser(UserWrite);
-            return Ok($"Wellcome {Dto.UserName}");
+            try
+            {
+                if (_UserService == null)
+                    throw new Exception("_UserService is null in controller");
+                var UserWrite = new UserWriteDto(request.WalletId, request.UserName, ComputeSha256(request.Password), request.FullName, request.Age, request.Role);
+                await _UserService.RegisterUser(UserWrite);
+                return Ok($"Wellcome {request.UserName}");
+            }
+            catch(Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
 
         [HttpDelete("{UserId}")]

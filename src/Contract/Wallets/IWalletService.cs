@@ -11,5 +11,6 @@ public interface IWalletService
      Task CompletePayment(TransactionWriteDto TransactionWrite); 
     Task CompleteTransaction(long trackingNumber); 
      Task AddWallet(WalletWriteDto walletWrite); 
-     Task<WalletReadDto> GetUserWallet(Guid userId); 
+     Task<WalletReadDto> GetUserWallet(Guid userId);
+    Task<PaymentReadDto> GetPaymentByTrackingNumber(long trackingNumber);
 }

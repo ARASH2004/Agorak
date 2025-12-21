@@ -11,5 +11,10 @@ public class WalletTransactionConfig : IEntityTypeConfiguration<WalletTransactio
        builder.HasKey(t => t.Id);
        builder.Property(t=>t.Amount).IsRequired();
        builder.Property(t=>t.Type).IsRequired();
+        builder.HasOne(t => t.Wallet)
+            .WithMany(w => w.Transactions).HasForeignKey(t => t.WalletId)
+            .OnDelete(DeleteBehavior.NoAction); 
+        builder.HasOne(t => t.payment).WithOne(p=>p.Transaction)
+            .HasForeignKey<WalletTransaction>(t => t.PaymentId).OnDelete(DeleteBehavior.NoAction);
     }
 }

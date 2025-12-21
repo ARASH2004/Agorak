@@ -14,7 +14,7 @@ public class UserService : IUserService
         _UserRepo = UserRepo;
     }
 
-    public async Task<UserReadDto> Login(UserLoginWriteDto LoginWriteDto)
+    public async Task<LoginReadDto> Login(UserLoginWriteDto LoginWriteDto)
     {
         try
         {

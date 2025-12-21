@@ -13,6 +13,6 @@ public class HousConfig : IEntityTypeConfiguration<Hous>
         builder.Property(h=>h.Name).IsRequired().HasMaxLength(100);
         builder.Property(h=>h.City).IsRequired().HasMaxLength(150);
         builder.Property(h => h.Location).IsRequired().HasMaxLength(300);
-        builder.HasMany(h=>h.Shares).WithOne(s=>s.Hous).HasForeignKey(s=>s.HousId).OnDelete(DeleteBehavior.ClientNoAction);
+        builder.HasMany(h=>h.Shares).WithOne(s=>s.Hous).HasForeignKey(s=>s.HousId).OnDelete(DeleteBehavior.NoAction);
     }
 }

@@ -10,8 +10,7 @@ public class WalletConfigs : IEntityTypeConfiguration<Wallet>
     {
         builder.HasKey(w => w.Id);
         builder.Property(w=>w.Balance).IsRequired();
-        builder.HasMany(w=>w.Transactions).WithOne(wt=>wt.Wallet).HasForeignKey(wt=>wt.WalletId);
-        builder.HasMany(w => w.Payments).WithOne(p => p.Wallet).HasForeignKey(p => p.WalletId);
+        builder.HasMany(w => w.Payments).WithOne(p => p.Wallet).HasForeignKey(p => p.WalletId).OnDelete(DeleteBehavior.NoAction);
 
     }
 }

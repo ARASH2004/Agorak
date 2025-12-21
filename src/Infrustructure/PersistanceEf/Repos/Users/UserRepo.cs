@@ -20,9 +20,12 @@ public class UserRepo : IUserRepo
     }
     public async Task Add(UserWriteDto UserWrite)
     {
-        var User = new User(UserWrite.WalletId,UserWrite.UserName,UserWrite.Password,UserWrite.FullName,UserWrite.Age,UserWrite.Role);
-        _Db.users.Add(User);
-        await _Db.SaveChangesAsync();
+        
+            var User = new User(UserWrite.WalletId, UserWrite.UserName, UserWrite.Password, UserWrite.FullName, UserWrite.Age, UserWrite.Role);
+            _Db.users.Add(User);
+            await _Db.SaveChangesAsync();
+        
+       
     }
 
     public async Task<IReadOnlyList<UserReadDto>> GetUsersOfHous(Guid HousId, int PageSize, int Page)
@@ -35,11 +38,11 @@ public class UserRepo : IUserRepo
         return users;
     }
 
-    public async Task<UserReadDto> Login(UserLoginWriteDto LoginWriteDto)
+    public async Task<LoginReadDto> Login(UserLoginWriteDto LoginWriteDto)
     {
         var UserLogin = await _Db.users.
             Where(u=>u.UserName == LoginWriteDto.UserName && u.Password == LoginWriteDto.Password && u.IsDeleted == false)
-           .Select(u=>new UserReadDto(u.Id,u.WalletId,u.UserName,u.Password,u.FullName,u.Age,u.Role))
+           .Select(u=>new LoginReadDto(u.Id,u.UserName,u.Role))
            .FirstOrDefaultAsync();
         if (UserLogin == null)
         {

@@ -24,7 +24,7 @@ public class ShareRepo : IshareRepo
         await _Db.SaveChangesAsync();
     }
 
-    public async Task<IReadOnlyList<ShareReadDto>> GetUserShares(Guid UserId, int PageSize, int Page)
+    public async Task<List<ShareReadDto>> GetUserShares(Guid UserId, int PageSize, int Page)
     {
         var Shares = await _Db.Shares
      .Where(s => s.UserId == UserId)

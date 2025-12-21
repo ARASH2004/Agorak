@@ -14,8 +14,8 @@ public class UserConfig : IEntityTypeConfiguration<User>
         builder.HasKey(u => u.Id);
         builder.Property(u => u.UserName).IsRequired().HasMaxLength(50);
         builder.HasIndex(u => u.UserName).IsUnique();
-        builder.HasMany(u=>u.Shares).WithOne(s=>s.User).HasForeignKey(s=>s.UserId);
-        builder.HasOne(u => u.Wallet).WithOne(w => w.User).HasForeignKey<Wallet>(w => w.UserId);
+        builder.HasMany(u=>u.Shares).WithOne(s=>s.User).HasForeignKey(s=>s.UserId).OnDelete(DeleteBehavior.NoAction);
+        builder.HasOne(u => u.Wallet).WithOne(w => w.User).HasForeignKey<Wallet>(w => w.UserId).OnDelete(DeleteBehavior.NoAction);
 
     }
 }

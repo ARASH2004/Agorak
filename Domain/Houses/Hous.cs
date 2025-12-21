@@ -24,6 +24,7 @@ namespace Domain.Houses
             this.AvailableShares = AvailableShares;
             this.Status = Status;
         }
+        private Hous() { }
         public void ReduceAvailableSHare(int Count)
         {
             this.AvailableShares -= Count;
@@ -39,5 +40,25 @@ namespace Domain.Houses
         {
             this.Prices.Add(Price);
         }
+        public decimal GetPricePerBrick()
+        {
+            int totalShares = GetTotalShares();
+
+            if (totalShares == 0)
+                throw new InvalidOperationException("Cannot calculate price per brick: total shares is zero.");
+
+            if (this.Prices == null || !this.Prices.Any())
+                throw new InvalidOperationException("Cannot calculate price per brick: no prices available.");
+
+            decimal lastPrice = this.Prices.Last();
+            return lastPrice / totalShares;
+        }
+
+        public int GetTotalShares()
+        {
+            return this.AvailableShares + (this.Shares?.Count() ?? 0);
+        }
+
+
     }
 }

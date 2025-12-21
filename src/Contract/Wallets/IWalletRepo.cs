@@ -19,5 +19,6 @@ namespace Contract.Wallets
         Task<WalletReadDto> GetWalletById(Guid WalletId);
         Task ChargeWallet(ChargeWalletWriteDto ChargeWalletWrite);
         Task WithdrowWallet(WithdrowWalletWriteDto WithdrowWalletWrite);
+        Task<PaymentReadDto> GetPaymentByTrackingNumber(long trackingNumber);
     }
 }

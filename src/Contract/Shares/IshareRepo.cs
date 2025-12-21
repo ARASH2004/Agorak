@@ -8,5 +8,5 @@ public interface IshareRepo
     Task Add(ShareWriteDto ShareWrite);
     Task SetForSell(SetForSellWriteDto SetForSellWrite);
     Task SellShare(SellShareWriteDto SellShareWrite);
-    Task<IReadOnlyList<ShareReadDto>> GetUserShares(Guid UserId, int PageSize, int Page);
+    Task<List<ShareReadDto>> GetUserShares(Guid UserId, int PageSize, int Page);
 }

@@ -6,6 +6,6 @@ using System.Threading.Tasks;
 
 namespace UserPresentation.API.Dtos.HousDtos.RequestDtos
 {
-    public record UpdatePriceRequestDto(Guid HousId,decimal Price);
+    public record UpdateHousPriceRequestDto(Guid HousId,decimal Price);
     
 }

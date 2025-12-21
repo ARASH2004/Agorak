@@ -9,10 +9,11 @@ public class Payment : BaseEntity
 {
     public Guid WalletId { get; private set; }
     public decimal Amount { get; private set; }
+    public WalletTransaction Transaction { get; private set; }
 
     // Gateway-specific fields
-    public string GatewayAuthority { get; private set; }  
-    public long TrackingNumber { get; private set; } 
+    public string GatewayAuthority { get; private set; }
+    public long TrackingNumber { get; private set; }
     public PaymentStatus Status { get; private set; }
 
     // Optional metadata
@@ -24,10 +25,10 @@ public class Payment : BaseEntity
 
     private Payment() { } // EF Core
 
-    public Payment(Guid walletId, string GatewayAuthority, long TrackingNumber ,decimal amount, string description = null)
+    public Payment(Guid walletId, string GatewayAuthority, long TrackingNumber, decimal amount, string description = null)
     {
         WalletId = walletId;
-        this.GatewayAuthority= GatewayAuthority;
+        this.GatewayAuthority = GatewayAuthority;
         Amount = amount;
         this.TrackingNumber = TrackingNumber;
         Description = description;
@@ -35,7 +36,7 @@ public class Payment : BaseEntity
         CreatedAt = DateTime.UtcNow;
     }
 
-  
+
 
     public void MarkAsSucceeded(long trackingNumber)
     {
@@ -55,5 +56,6 @@ public class Payment : BaseEntity
         Status = PaymentStatus.Failed;
         FailedAt = DateTime.UtcNow;
     }
+
 }
 

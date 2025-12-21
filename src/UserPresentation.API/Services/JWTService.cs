@@ -16,7 +16,7 @@ namespace UserPresentation.API.Services
             _key = configuration["jwt:key"];
             _jwtSecurityTokenHandler = jwtSecurityTokenHandler;
         }
-        public string GenerateToken(UserReadDto User)
+        public string GenerateToken(LoginReadDto User)
         {
        
             var key = Encoding.ASCII.GetBytes(_key);
@@ -30,7 +30,7 @@ namespace UserPresentation.API.Services
                 {
         
             new Claim(ClaimTypes.Name, User.UserName),
-            new Claim(ClaimTypes.NameIdentifier, User.Id.ToString())
+            new Claim(ClaimTypes.NameIdentifier, User.UserId.ToString())
        
         }),
 

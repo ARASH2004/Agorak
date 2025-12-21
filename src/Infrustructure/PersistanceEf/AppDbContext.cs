@@ -18,4 +18,9 @@ public class AppDbContext : DbContext
     public DbSet<Wallet> wallets { get; set; }
     public DbSet<WalletTransaction> walletTransactions { get; set; }
     public DbSet<Payment> Payments { get; set; }
+    override protected void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
+    }
 }

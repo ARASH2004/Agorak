@@ -51,7 +51,9 @@ public class WalletRepo : IWalletRepo
         _Db.Payments.Update(Payment);
         await _Db.SaveChangesAsync();
     }
+
    
+
     public async Task<PaymentReadDto> CreatePayment(PaymentWriteDto PaymentWrite)
     {
         var Payment = new Payment(PaymentWrite.walletId,
@@ -81,6 +83,18 @@ public class WalletRepo : IWalletRepo
         Transaction.MarkFailed();
         _Db.walletTransactions.Update(Transaction);
         await _Db.SaveChangesAsync();
+    }
+
+    public Task<PaymentReadDto> GetPaymentByTrackingNumber(long trackingNumber)
+    {
+            return _Db.Payments.Where(p => p.TrackingNumber == trackingNumber && p.IsDeleted == false)
+                .Select(p => new PaymentReadDto(
+                    p.Id,
+                    p.WalletId,
+                    p.GatewayAuthority,
+                    p.TrackingNumber,
+                    p.Amount,
+                    p.Description)).FirstOrDefaultAsync();
     }
 
     public async Task<TransactionReadDto> GetTransaction(long TrackingNumber)

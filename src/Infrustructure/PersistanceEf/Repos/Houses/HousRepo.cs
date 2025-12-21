@@ -16,12 +16,27 @@ public class HousRepo : IHouseRepo
     {
         _Db = Db;
     }
-    public async Task Add(HousWriteDto HousWrite)
+    public async Task<HousReadDto> Add(HousWriteDto HousWrite)
     {
-        var Hous = new Hous(HousWrite.Name, HousWrite.Price, HousWrite.Location, HousWrite.AvailableShares, HousWrite.Status,
-            HousWrite.City, HousWrite.Region);
-       _Db.Houses.Add(Hous);
+        var House = new Hous(HousWrite.Name,
+            HousWrite.Price,
+            HousWrite.Location,
+            HousWrite.AvailableShares,
+            HousWrite.Status,
+            HousWrite.City,
+            HousWrite.Region);
+        _Db.Houses.Add(House);
        await _Db.SaveChangesAsync();
+        return new HousReadDto(House.Id,
+             House.Name,
+             House.Prices.ToList(),
+             House.GetPricePerBrick(),
+             House.GetTotalShares(),
+             House.Location,
+             House.AvailableShares,
+             House.Status,
+             House.City,
+             House.Region);
     }
 
     public async Task<AvailableShareReadDto> GetHousAvailableShare(Guid HousId)
@@ -33,6 +48,25 @@ public class HousRepo : IHouseRepo
             throw new ArgumentNullException(nameof(HousId), "House doesn't exist Or It Doesnt Have Enugh Available Share");
         }
         return availableShare;
+    }
+
+    public async Task<List<HousReadDto>> GetHouses(GetHousesWriteDto GetHousesWrite)
+    {
+        var Houses = await _Db.Houses.Include(h => h.Shares).Where(h=>h.Status== GetHousesWrite.Status && h.IsDeleted == false)
+          .Select(h=> new HousReadDto(h.Id,
+            h.Name,
+            h.Prices.ToList(),
+            h.GetPricePerBrick(),
+            h.GetTotalShares(),
+            h.Location,
+            h.AvailableShares,
+            h.Status,
+            h.City,
+            h.Region)).ToListAsync();
+        if (Houses == null)
+            throw new ArgumentNullException("House not found");
+
+        return Houses;
     }
 
     public async Task ReduceAvailableShare(ReduceAvailableShareWriteDto ReduceShareWrite)
@@ -68,13 +102,22 @@ public class HousRepo : IHouseRepo
 
     public async Task<HousReadDto> UpdateStatus(HousStatusWriteDto HousStatusWrite)
     {
-        var house = await _Db.Houses.FirstOrDefaultAsync(h => h.Id == HousStatusWrite.HousId);
-        if (house == null)
+        var House = await _Db.Houses.Include(h=>h.Shares).FirstOrDefaultAsync(h => h.Id == HousStatusWrite.HousId && h.IsDeleted == false);
+        if (House == null)
             throw new ArgumentNullException("House not found");
-        house.UpdateStatus(HousStatusWrite.housStatus);
-        _Db.Houses.Update(house);
+        decimal HousPricePerBrick = House.GetPricePerBrick();
+        int TotalShare = House.GetTotalShares();
+        House.UpdateStatus(HousStatusWrite.housStatus);
+        _Db.Houses.Update(House);
         await _Db.SaveChangesAsync();
-        return new HousReadDto(house.Id, house.Name, house.Prices.ToList(), house.Location,
-            house.AvailableShares, house.Status, house.City, house.Region);
+        return new HousReadDto(House.Id, 
+            House.Name,
+            House.Prices.ToList(),
+            HousPricePerBrick,
+            TotalShare,
+            House.Location,
+            House.AvailableShares, 
+            House.Status, House.City, 
+            House.Region);
     }
 }

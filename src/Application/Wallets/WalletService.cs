@@ -57,6 +57,16 @@ public class WalletService : IWalletService
        await _WalletRepo.CreatePayment(PaymentWrite);
     }
 
+    public Task<PaymentReadDto> GetPaymentByTrackingNumber(long trackingNumber)
+    {
+        var Payment =  _WalletRepo.GetPaymentByTrackingNumber(trackingNumber);
+        if(Payment == null)
+        {
+            throw new ArgumentNullException("Payment Doesnt Exist");
+        }
+        return Payment;
+    }
+
     public async Task<WalletReadDto> GetUserWallet(Guid userId)
     {
         try

@@ -6,30 +6,40 @@ using Contract.Houses;
 using Contract.Shares;
 using Contract.Users;
 using Contract.Wallets;
+using Infrustructure.PersistanceEf;
 using Infrustructure.PersistanceEf.Repos.Houses;
 using Infrustructure.PersistanceEf.Repos.Shares;
 using Infrustructure.PersistanceEf.Repos.Users;
 using Infrustructure.PersistanceEf.Repos.Wallets;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using Parbad.Builder;
+using Parbad.Gateway.ParbadVirtual;
+using System.IdentityModel.Tokens.Jwt;
 using System.Text;
 using UserPresentation.API.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+builder.Services.AddDbContext<AppDbContext>(options =>
+{
+    options.UseSqlServer(builder.Configuration.GetConnectionString("AjorakConectionString"));
+});
+
 builder.Services.AddScoped<IUserRepo, UserRepo>();
 builder.Services.AddScoped<IHouseRepo,HousRepo>();
 builder.Services.AddScoped<IWalletRepo,WalletRepo>();
 builder.Services.AddScoped<IshareRepo, ShareRepo>();
 
-builder.Services.AddScoped<IUserService,UserService>();
+builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IHousService,HousService>();
 builder.Services.AddScoped<IWalletService,WalletService>();
 builder.Services.AddScoped<IShareService,ShareService>();
 builder.Services.AddScoped<JWTService>();
-
+builder.Services.AddSingleton<JwtSecurityTokenHandler>();
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
@@ -101,6 +111,16 @@ builder.Services.AddCors(options =>
     });
 });
 
+builder.Services.AddParbad()
+       .ConfigureGateways(gateways =>
+       {
+           gateways.AddParbadVirtual()
+                   .WithOptions(options => options.GatewayPath = "/virtual");
+       })
+       .ConfigureHttpContext(httpContext => httpContext.UseDefaultAspNetCore())
+       .ConfigureStorage(storage => storage.UseMemoryCache());
+
+
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
@@ -110,7 +130,6 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
 
 app.UseCors((AllowAll));
 app.UseAuthentication();

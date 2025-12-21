@@ -1,4 +1,5 @@
 ﻿
+using Contract.Dtos.ShareDtos.ReadDtos;
 using Contract.Dtos.ShareDtos.WriteDtos;
 using Contract.Houses;
 using Contract.Shares;
@@ -36,6 +37,19 @@ public class ShareService : IShareService
             throw new ArgumentOutOfRangeException(ex.Message);
         }
         
+    }
+
+    public async Task<List<ShareReadDto>> GetUserShares(Guid UserId, int PageSize, int Page)
+    {
+        try
+        {
+            var UserShares = await _ShareRepo.GetUserShares(UserId, PageSize, Page);
+            return UserShares;        
+        }
+        catch(Exception ex)
+        {
+            throw new ArgumentOutOfRangeException(ex.Message);
+        }
     }
 
     public async Task SellShare(SellShareWriteDto SellShareWrite)
