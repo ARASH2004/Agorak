@@ -3,6 +3,7 @@ using Contract.Dtos.ShareDtos.ReadDtos;
 using Contract.Dtos.ShareDtos.WriteDtos;
 using Contract.Houses;
 using Contract.Shares;
+using Contract.Wallets;
 
 namespace Application.Shares;
 
@@ -10,22 +11,30 @@ public class ShareService : IShareService
 {
     private readonly IshareRepo _ShareRepo;
     private readonly IHouseRepo _HouseRepo;
+    private readonly IWalletRepo _WalletRepo;
 
-    public ShareService(IshareRepo ShareRepo,IHouseRepo HouseRepo)
+    public ShareService(IshareRepo ShareRepo,IHouseRepo HouseRepo,IWalletRepo WalletRepo)
     {
         _ShareRepo = ShareRepo;
         _HouseRepo = HouseRepo;
+        _WalletRepo = WalletRepo;
     }
     public async Task BuyShare(BuyShareWriteDto BuyShareWrite)
     {
         try
         {
             var AvailableShares = await _HouseRepo.GetHousAvailableShare(BuyShareWrite.HousId);
+            var UserWallet = await _WalletRepo.GetUserWallet(BuyShareWrite.UserId);
+            
             if (AvailableShares.AvailableCount < BuyShareWrite.Count)
             {
                 throw new ArgumentOutOfRangeException($"We Only Have {AvailableShares} Share");
             }
-             for(int Count = 0; Count <= BuyShareWrite.Count; Count++)
+            if ((AvailableShares.Price*BuyShareWrite.Count) > UserWallet.Balance)
+            {
+                throw new ArgumentOutOfRangeException("your Wallet Balence Isnt Enough");
+            }
+                for (int Count = 0; Count <= BuyShareWrite.Count; Count++)
             {
 
                 var Share = new ShareWriteDto(BuyShareWrite.UserId, BuyShareWrite.HousId, AvailableShares.Price);
