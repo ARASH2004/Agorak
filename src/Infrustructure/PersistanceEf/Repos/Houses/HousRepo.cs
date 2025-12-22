@@ -43,7 +43,7 @@ public class HousRepo : IHouseRepo
     {
         var availableShare = await _Db.Houses.Where(h => h.Id == HousId && h.IsDeleted == false)
             .Select(h=>new AvailableShareReadDto(h.AvailableShares,h.Prices.Last())).FirstOrDefaultAsync();
-        if (availableShare.AvailableCount > 0 ) 
+        if (availableShare.AvailableCount < 0 ) 
         {
             throw new ArgumentNullException(nameof(HousId), "House doesn't exist Or It Doesnt Have Enugh Available Share");
         }

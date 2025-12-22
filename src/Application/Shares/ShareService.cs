@@ -1,4 +1,5 @@
 ﻿
+using Contract.Dtos.HousDtos.WriteDtos;
 using Contract.Dtos.ShareDtos.ReadDtos;
 using Contract.Dtos.ShareDtos.WriteDtos;
 using Contract.Houses;
@@ -21,16 +22,19 @@ public class ShareService : IShareService
         try
         {
             var AvailableShares = await _HouseRepo.GetHousAvailableShare(BuyShareWrite.HousId);
-            if (AvailableShares.AvailableCount < BuyShareWrite.Count)
+            if (BuyShareWrite.Count > AvailableShares.AvailableCount)
             {
                 throw new ArgumentOutOfRangeException($"We Only Have {AvailableShares} Share");
             }
-             for(int Count = 0; Count <= BuyShareWrite.Count; Count++)
+             for(int Count = 1; Count <= BuyShareWrite.Count; Count++)
             {
 
                 var Share = new ShareWriteDto(BuyShareWrite.UserId, BuyShareWrite.HousId, AvailableShares.Price);
                 await _ShareRepo.Add(Share);
             }
+            var ReduceAavailableShareWrite = new ReduceAvailableShareWriteDto(BuyShareWrite.HousId, BuyShareWrite.Count);
+
+            await _HouseRepo.ReduceAvailableShare(ReduceAavailableShareWrite);
         }
         catch (Exception ex) 
         {

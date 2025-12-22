@@ -13,12 +13,10 @@ namespace UserPresentation.API.Controllers
     public class ShareController: ControllerBase
     {
         private readonly IShareService _ShareService;
-        private readonly IHousService housService;
 
-        public ShareController(IShareService ShareService,IHousService HousService)
+        public ShareController(IShareService ShareService)
         {
             _ShareService = ShareService;
-            housService = HousService;
         }
         [HttpPost]
         public async Task<ActionResult> BuyShare([FromBody] BuyShareRequestDto Request)

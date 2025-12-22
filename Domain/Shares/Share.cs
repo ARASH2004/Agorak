@@ -10,7 +10,6 @@ public class Share:BaseEntity
 {
     public Share(Guid UserId, Guid HousId, decimal BuyedPrice)
     {
-        Guard();
         this.UserId = UserId;
         this.HousId = HousId;
         this.BuyedPrice = BuyedPrice;
@@ -44,12 +43,5 @@ public class Share:BaseEntity
         this.BuyedPrice= Price;
         this.UpdatedAt= DateTime.Now;
     }
-    private  void Guard()
-    {
-        var Hous = this.Hous;
-        if(Hous.AvailableShares == 0)
-        {
-            throw new ArgumentNullException("this hous doesnt have any Share");
-        }
-    }
+  
 }
