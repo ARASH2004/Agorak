@@ -18,12 +18,13 @@ public class UserRepo : IUserRepo
     {
         _Db = Db;
     }
-    public async Task Add(UserWriteDto UserWrite)
+    public async Task<Guid> Add(UserWriteDto UserWrite)
     {
         
             var User = new User(UserWrite.WalletId, UserWrite.UserName, UserWrite.Password, UserWrite.FullName, UserWrite.Age, UserWrite.Role);
             _Db.users.Add(User);
             await _Db.SaveChangesAsync();
+        return User.Id;
         
        
     }
