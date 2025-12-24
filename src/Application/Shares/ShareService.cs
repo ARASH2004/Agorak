@@ -2,6 +2,7 @@
 using Contract.Dtos.HousDtos.WriteDtos;
 using Contract.Dtos.ShareDtos.ReadDtos;
 using Contract.Dtos.ShareDtos.WriteDtos;
+using Contract.Dtos.WaletDtos.WriteDtos;
 using Contract.Houses;
 using Contract.Shares;
 using Contract.Wallets;
@@ -24,18 +25,24 @@ public class ShareService : IShareService
     {
         try
         {
+
             var AvailableShares = await _HouseRepo.GetHousAvailableShare(BuyShareWrite.HousId);
             var UserWallet = await _WalletRepo.GetUserWallet(BuyShareWrite.UserId);
-            
+            var TotalPrice = AvailableShares.Price * BuyShareWrite.Count;
+            var WithdrowWrite = new WithdrowWalletWriteDto(UserWallet.WalletId, TotalPrice);
+            if(BuyShareWrite.Count <= 0)
+            {
+                throw new ArgumentOutOfRangeException("select 1 or more");
+            }
             if (AvailableShares.AvailableCount < BuyShareWrite.Count)
             {
                 throw new ArgumentOutOfRangeException($"We Only Have {AvailableShares} Share");
             }
-            if ((AvailableShares.Price*BuyShareWrite.Count) > UserWallet.Balance)
+            if ( TotalPrice > UserWallet.Balance)
             {
                 throw new ArgumentOutOfRangeException("your Wallet Balence Isnt Enough");
             }
-                for (int Count = 0; Count <= BuyShareWrite.Count; Count++)
+                for (int Count =1; Count <= BuyShareWrite.Count; Count++)
             {
 
                 var Share = new ShareWriteDto(BuyShareWrite.UserId, BuyShareWrite.HousId, AvailableShares.Price);
@@ -44,6 +51,7 @@ public class ShareService : IShareService
             var ReduceAavailableShareWrite = new ReduceAvailableShareWriteDto(BuyShareWrite.HousId, BuyShareWrite.Count);
 
             await _HouseRepo.ReduceAvailableShare(ReduceAavailableShareWrite);
+            await _WalletRepo.WithdrowWallet(WithdrowWrite);
         }
         catch (Exception ex) 
         {
