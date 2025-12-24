@@ -1,4 +1,4 @@
-using Application.Houses;
+﻿using Application.Houses;
 using Application.Shares;
 using Application.Users;
 using Application.Wallets;
@@ -29,18 +29,23 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("AjorakConectionString"));
 });
 
+// Repositories
 builder.Services.AddScoped<IUserRepo, UserRepo>();
-builder.Services.AddScoped<IHouseRepo,HousRepo>();
-builder.Services.AddScoped<IWalletRepo,WalletRepo>();
+builder.Services.AddScoped<IHouseRepo, HousRepo>();
+builder.Services.AddScoped<IWalletRepo, WalletRepo>();
 builder.Services.AddScoped<IshareRepo, ShareRepo>();
 
+// Services
 builder.Services.AddScoped<IUserService, UserService>();
-builder.Services.AddScoped<IHousService,HousService>();
-builder.Services.AddScoped<IWalletService,WalletService>();
-builder.Services.AddScoped<IShareService,ShareService>();
+builder.Services.AddScoped<IHousService, HousService>();
+builder.Services.AddScoped<IWalletService, WalletService>();
+builder.Services.AddScoped<IShareService, ShareService>();
 builder.Services.AddScoped<JWTService>();
 builder.Services.AddSingleton<JwtSecurityTokenHandler>();
+
+// 🔹 REST API only
 builder.Services.AddControllers();
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
@@ -76,6 +81,7 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
+// JWT Authentication
 string key = builder.Configuration["jwt:key"];
 var KeyBytes = Encoding.ASCII.GetBytes(key);
 
@@ -99,7 +105,7 @@ builder.Services.AddAuthentication(options =>
     };
 });
 
-// Add CORS
+// CORS
 var AllowAll = "_AllowAll";
 builder.Services.AddCors(options =>
 {
@@ -111,6 +117,7 @@ builder.Services.AddCors(options =>
     });
 });
 
+// Parbad
 builder.Services.AddParbad()
        .ConfigureGateways(gateways =>
        {
@@ -119,7 +126,6 @@ builder.Services.AddParbad()
        })
        .ConfigureHttpContext(httpContext => httpContext.UseDefaultAspNetCore())
        .ConfigureStorage(storage => storage.UseMemoryCache());
-
 
 var app = builder.Build();
 
@@ -131,10 +137,11 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-app.UseCors((AllowAll));
+app.UseCors(AllowAll);
 app.UseAuthentication();
 app.UseAuthorization();
 
+// 🔹 REST API routing only
 app.MapControllers();
 
 app.Run();
